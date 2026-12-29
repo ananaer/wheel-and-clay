@@ -10,8 +10,8 @@
 <meta property="og:description" content="Shape a pot in your browser. Describe a glaze, compare two finishes and keep your favorite.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/sunrise.webp" as="image">
-<link rel="stylesheet" href="site.css">
-<script src="site.js" type="module"></script>
+<link rel="stylesheet" href="site.css?v=stories1">
+<script src="site.js?v=stories1" type="module"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -20,7 +20,7 @@
 </svg>
 <header>
  <a class="wordmark" href="./"><img src="assets/mark.svg" width="40" height="44" alt="">Wheel <i>&amp;</i> Clay</a>
- <nav id="nav"><a href="#try" data-en="Try a glaze">在线试釉</a><a href="#glazes" data-en="Glaze gallery">釉色灵感</a><a href="#process" data-en="How it works">创作指南</a><a href="#about" data-en="About us">关于我们</a></nav>
+ <nav id="nav"><a href="#try" data-en="Try a glaze">在线试釉</a><a href="#stories" data-en="Stories">创作者故事</a><a href="#glazes" data-en="Glazes">釉色灵感</a><a href="#process" data-en="How it works">创作指南</a><a href="#about" data-en="About us">关于我们</a></nav>
  <div class="utilities"><button id="language" aria-label="Switch to English"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></button>
  <a class="pill outline" href="studio.html#studio"><span data-en="Open studio">进入工坊</span><svg class="icon"><use href="#up"/></svg></a>
  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="菜单"><span></span><span></span></button></div>
@@ -75,6 +75,43 @@
    </div>
   </div>
  </section>
+ <section id="stories" aria-labelledby="story-heading">
+  <div class="wrap">
+   <div class="section-heading">
+    <div><p class="kicker">Creator Stories</p><h2 id="story-heading" data-en="Every piece has a story.">每件陶器，都有一个故事</h2></div>
+    <p data-en="Six studio examples by Wheel &amp; Clay. Open a piece to compare glazes, turn it in 3D and make your own version.">六件作品均为 Wheel &amp; Clay 官方示例。点开故事，对比釉色、旋转陶器，再动手改成自己的版本。</p>
+   </div>
+   <div id="story-grid"></div>
+   <div class="invitation">
+    <div><h3 data-en="What did you make?">你做了件什么作品？</h3>
+     <p data-en="Email a 3D link and the story behind it. We’ll ask for permission before publishing.">把 3D 作品链接和创作故事发到我们的邮箱。公开展示前，我们会另行征得你的同意。</p></div>
+    <a class="under" id="submit-story" href="mailto:hello@wheel-and-clay.shop"><span data-en="Share your story">分享我的故事</span><svg class="icon"><use href="#up"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <dialog id="reader" aria-labelledby="story-title">
+  <div class="reading">
+   <button id="close-reader" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
+   <div class="illustration">
+    <div class="art"><img width="744" height="808" id="chosen-art" alt=""><canvas id="orbit" hidden tabindex="0"></canvas>
+     <button id="turn"></button></div>
+    <div class="options">
+     <button><img alt="" width="54" height="58"><span data-en="Light base">浅底</span></button>
+     <button><img alt="" width="54" height="58"><span data-en="Dark base">深底</span></button>
+    </div>
+    <div role="status" id="model-status"></div>
+   </div>
+   <article>
+    <p id="story-category" class="kicker"></p>
+    <h2 id="story-title"></h2>
+    <p id="story-intro"></p>
+    <div class="recipe"><small data-en="Original prompt">原始输入</small><span id="story-words" lang="en"></span></div>
+    <p id="story-shape"></p><p id="story-choice"></p><p id="story-idea"></p>
+    <a class="pill start" id="remix"><span data-en="Make your own">试用同款</span><svg class="icon"><use href="#arrow"/></svg></a>
+    <div class="reader-end"><button id="reader-lang"></button><button id="next-study"><span data-en="Next story">下一篇</span> →</button></div>
+   </article>
+  </div>
+ </dialog>
  <section id="glazes">
   <div class="wrap">
    <div class="section-heading"><div><p class="kicker">Glaze library</p><h2 data-en="Find your first glaze">从一款釉色开始</h2></div>

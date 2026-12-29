@@ -1,3 +1,5 @@
+import './pottery.js';
+import {stories} from './stories.js';
 import {GLAZES,suggest,validPattern,glazeCanvas,parseGlaze} from './glaze.js';
 // QA-only frame capture. No timers, RAF, DOM, globals, or adaptive FPS target.
 // Feed the renderer's raw RAF/performance timestamp, never its clamped physics dt.
@@ -2286,6 +2288,7 @@ function createShareControls({root,lang=()=> 'zh',notify=()=>{},onView=()=>{}}={
 
 
 const $=id=>document.getElementById(id),P=window.Pottery,params=new URLSearchParams(location.search);
+const study=stories.find(item=>item.id===params.get('story'))
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}},write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
 
 const motionQA=installMotionQA({enabled:params.get('qa')==='motion'});
@@ -2556,7 +2559,7 @@ function syncAssistant(){
   button.setAttribute('aria-pressed',String((choices[i]?.pattern||0)===pattern))
  })
  $('idea-status').textContent=pattern?(zh?'已应用 · ':'Applied · ')+t(glaze)+' / '+(zh?['远山','竹叶','海浪','花朵','星月','几何']:['Peaks','Bamboo','Waves','Flowers','Stars','Circles'])[pattern&7]:(zh?'本地模型识别配色与 6 类纹样':'Local model · 6 pattern families')
- document.querySelector('.brand').href='./?lang='+lang
+ document.querySelector('.brand').href='./?lang='+lang+(study?'#story-'+study.id:'')
 }
 function applyPattern(next){
  pattern=next
@@ -2585,7 +2588,17 @@ variants.forEach((button,i)=>button.onclick=()=>useVariant(i))
 $('recipe').onsubmit=e=>{e.preventDefault();design()}
 $('language').addEventListener('change',syncAssistant)
 syncAssistant()
-if(page==='studio'&&params.has('finishId')){
+if(page==='studio'&&study){
+ form=study.form
+ values=P.fromAnchors(study.outline)
+ history=P.history(values,form)
+ studio?.setProfile(values,form)
+ idea.value=study.prompt
+ choices=suggest(study.prompt)
+ setPhase('glaze')
+ const base=params.get('base')
+ useVariant(base==='0'||base==='1'?Number(base):study.base)
+}else if(page==='studio'&&params.has('finishId')){
  const design=parseGlaze(params.get('finishId'))
  if(design){
   choices=design.choices

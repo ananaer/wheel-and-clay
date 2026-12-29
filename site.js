@@ -1,3 +1,4 @@
+import {stories} from "./stories.js"
 import {GLAZES,suggest,glazeCanvas} from "./glaze.js"
 // Keep previously saved studio links working after adding the home page.
 if (/^#(piece=|studio$|orders$|collection$)/.test(location.hash)) location.replace("studio.html"+location.search+location.hash)
@@ -164,3 +165,115 @@ download.onclick=()=>{
  })
 }
 refreshLab()
+
+// A stable fragment opens each example directly and works with browser Back.
+const byId=id=>document.getElementById(id)
+const grid=byId('story-grid'),reader=byId('reader'),turn=byId('turn'),orbit=byId('orbit')
+const options=[...reader.querySelectorAll('.options button')]
+const art=(s,b)=>'assets/story-'+s.id+'-'+b+'.webp'
+const local=pair=>pair[lang==='en'?1:0]
+let activeStory,selectedBase,model,request=0
+function fillGrid(){
+ grid.replaceChildren(...stories.map((s,i)=>{
+  const a=document.createElement('a')
+  a.href='#story-'+s.id
+  a.innerHTML='<div class="cover"><img loading="lazy" width="744" height="808" alt=""><span></span></div><div class="caption"><small></small><h3></h3><svg class="icon"><use href="#up"/></svg></div>'
+  a.querySelector('img').src=art(s,s.base)
+  a.querySelector('.cover span').textContent='0'+(i+1)
+  a.querySelector('small').textContent=local(s.theme)
+  a.querySelector('h3').textContent=local(s.title)
+  return a
+ }))
+ const mail=byId('submit-story')
+ const body=local(['作品链接或作品卡：\n创作缘由：\n我尝试了什么：\n最有用或最想改进的地方：\n\n如需公开，请先联系我确认。','My 3D link or attached card\n\nWhy I made it\n\nWhat I tried\n\nWhat helped or got in the way\n\nPlease contact me before publishing.'])
+ mail.href='mailto:hello@wheel-and-clay.shop?subject='+encodeURIComponent(local(['我的轮间作品','My Wheel & Clay story']))+'&body='+encodeURIComponent(body)
+}
+function updateStoryArt(){
+ const s=activeStory
+ const cover=byId('chosen-art')
+ cover.src=art(s,selectedBase)
+ cover.alt=local(s.title)+' · '+options[selectedBase].innerText
+ byId('remix').href='studio.html?story='+s.id+'&base='+selectedBase+'&lang='+lang+'#studio'
+ options.forEach((button,i)=>{
+  button.querySelector('img').src=art(s,i)
+  button.setAttribute('aria-pressed',String(i===selectedBase))
+ })
+ if(model)model.update(suggest(s.prompt)[selectedBase])
+}
+function stopModel(){
+ request++
+ model?.dispose()
+ model=null
+ orbit.hidden=true
+ byId('chosen-art').hidden=false
+ turn.disabled=false
+ turn.textContent=local(['旋转 3D 作品','Turn in 3D'])
+ byId('model-status').textContent=''
+}
+function fillReader(){
+ const s=activeStory
+ byId('story-category').textContent=local(['官方示例','Studio example'])+'  /  '+local(s.theme)
+ for(const part of ['title','intro','shape','choice','idea'])byId('story-'+part).textContent=local(s[part])
+ byId('story-words').textContent=s.prompt
+ byId('reader-lang').textContent=lang==='zh'?'English':'中文'
+ byId('close-reader').setAttribute('aria-label',local(['关闭','Close']))
+ stopModel()
+ updateStoryArt()
+}
+function routeStory(){
+ const s=stories.find(item=>location.hash==='#story-'+item.id)
+ if(!s){
+  if(reader.open){reader.close();stopModel()}
+  activeStory=null
+  return
+ }
+ activeStory=s
+ selectedBase=s.base
+ fillReader()
+ if(!reader.open)reader.showModal()
+ reader.scrollTop=0
+}
+function closeReader(){
+ history.replaceState(null,'','#stories')
+ routeStory()
+ byId('stories').scrollIntoView({behavior:'instant'})
+}
+byId('close-reader').onclick=closeReader
+reader.oncancel=e=>{e.preventDefault();closeReader()}
+reader.onclick=e=>{if(e.target===reader)closeReader()}
+byId('next-study').onclick=()=>{
+ const next=stories[(stories.indexOf(activeStory)+1)%stories.length]
+ history.replaceState(null,'','#story-'+next.id)
+ routeStory()
+}
+byId('reader-lang').onclick=()=>toggle.click()
+toggle.addEventListener('click',()=>{
+ fillGrid()
+ if(activeStory)fillReader()
+})
+options.forEach((button,i)=>button.onclick=()=>{selectedBase=i;updateStoryArt()})
+turn.onclick=async()=>{
+ if(model){stopModel();return}
+ const id=++request
+ turn.disabled=true
+ turn.textContent=local(['加载中…','Loading…'])
+ try{
+  const {mountModel}=await import('./story-model.js')
+  if(request!==id)return
+  model=mountModel(orbit,activeStory,suggest(activeStory.prompt)[selectedBase])
+  orbit.hidden=false
+  byId('chosen-art').hidden=true
+  turn.textContent=local(['查看静物图','View still'])
+  const hint=local(['左右拖动，或使用方向键旋转','Drag sideways or use the arrow keys to rotate'])
+  orbit.setAttribute('aria-label',hint)
+  byId('model-status').textContent=hint
+  orbit.focus({preventScroll:true})
+ }catch{
+  if(request!==id)return
+  stopModel()
+  byId('model-status').textContent=local(['3D 需要图形加速，仍可切换釉面。','3D requires WebGL. You can still compare the two glazes.'])
+ }finally{if(id===request)turn.disabled=false}
+}
+window.addEventListener('hashchange',routeStory)
+fillGrid()
+routeStory()
