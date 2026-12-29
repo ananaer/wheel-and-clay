@@ -1,76 +1,105 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101114"><meta name="description" content="真实仓鼠的跑轮数据，驱动你面前的陶艺转盘。它决定节奏，你亲手塑形、施釉，留下一件共同创作的陶器。"><title>Wheel &amp; Clay · A hamster-powered pottery studio</title><link rel="stylesheet" href="assets/style-00-ff85092389c7c870.css"><link rel="stylesheet" href="assets/style-01-6c8ed9b63c77cc89.css"><link rel="stylesheet" href="assets/style-02-4aa7687bd67a5a6f.css"><link rel="stylesheet" href="assets/style-03-72618819d1435e61.css"><link rel="stylesheet" href="assets/style-04-9778e3a83ef3883f.css"><link rel="stylesheet" href="assets/style-05-34fe4d6a977ab987.css"><link rel="stylesheet" href="assets/style-06-26071638dd2e0a03.css"><meta name="squeekchain-project" content="1453297a-e446-4298-a8dd-a46da2c48e94"></head>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#20130c">
+<meta name="description" content="Design a pot online. Compare two glaze patterns from a short description and save your design. 在线拉坯、设计釉面、保存作品。">
+<title>Wheel &amp; Clay · AI Pottery Studio · 轮间陶艺</title>
+<meta property="og:title" content="Wheel &amp; Clay · AI Pottery Studio">
+<meta property="og:description" content="Shape a pot in your browser. Describe a glaze, compare two finishes and keep your favorite.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/sunrise.webp" as="image">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" type="module"></script>
+</head>
 <body>
-<header class="header">
- <a class="brand" href="#home" aria-label="轮间"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="brand">轮间</span><span class="brand-divider"></span><small data-i18n="studio">仓鼠陶艺工作室</small></a>
- <nav class="page-nav" aria-label="页面导航" data-label="navigation"><button id="nav-studio" data-page="studio" aria-current="page" data-i18n="navStudio">工作台</button><button id="nav-orders" data-page="orders" data-i18n="navOrders">20 圈挑战</button><button id="collection" data-page="collection"><span data-i18n="collection">藏品</span><span id="collection-count">0</span></button></nav>
- <div class="header-actions"><div class="audio-control"><div class="audio-pill"><button id="sound" aria-pressed="false"><span class="sound-disc" aria-hidden="true"><span class="disc-grooves"></span><span class="disc-centre"><svg class="disc-play" viewBox="0 0 16 16"><path d="m6 4 6 4-6 4Z"/></svg><svg class="disc-pause" viewBox="0 0 16 16"><path d="M5 4h2v8H5zm4 0h2v8H9z"/></svg></span></span><span class="sound-caption"><strong id="sound-current-title">木与光</strong><span id="sound-label">开启音乐</span></span><span class="sound-lamp" aria-hidden="true"></span></button><button id="sound-settings" aria-expanded="false" aria-controls="sound-panel" data-label="soundSettings"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button></div><section id="sound-panel" class="sound-panel" hidden aria-labelledby="sound-title"><div class="sound-panel-heading"><div><span data-i18n="originalSound">原创音景</span><strong id="sound-title">木与光</strong></div><span id="sound-state" role="status"></span></div><div class="sound-score"><div class="score-orbits" aria-hidden="true"><span></span><i></i></div><div><strong><span id="sound-bpm">58</span> <small data-i18n="beatUnit">拍 / 分</small></strong><p id="sound-mood">柔钢琴 · 木质泛音</p></div></div><div class="sound-library-label" data-i18n="soundLibrary">工坊唱片架</div><div id="sound-tracks" class="sound-tracks" role="group" data-label="soundLibrary"></div><div class="section-label"><label for="sound-volume" data-i18n="volume">音量</label><output id="sound-volume-value" for="sound-volume">36%</output></div><input id="sound-volume" type="range" min="0" max="100" value="36"><label class="wheel-audio-option"><span data-i18n="wheelSound">转盘声</span><input id="wheel-sound" type="checkbox" checked></label></section></div><button id="about" class="help-button" data-label="about">?</button><select id="language" aria-label="界面语言"><option value="zh">中文</option><option value="en">English</option></select></div>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H22M14 4L22 12L14 20"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4H20V19"/></symbol>
+</svg>
+<header>
+ <a class="wordmark" href="./"><img src="assets/mark.svg" width="40" height="44" alt="">Wheel <i>&amp;</i> Clay</a>
+ <nav id="nav"><a href="#try" data-en="Try a glaze">在线试釉</a><a href="#glazes" data-en="Glaze gallery">釉色灵感</a><a href="#process" data-en="How it works">创作指南</a><a href="#about" data-en="About us">关于我们</a></nav>
+ <div class="utilities"><button id="language" aria-label="Switch to English"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></button>
+ <a class="pill outline" href="studio.html#studio"><span data-en="Open studio">进入工坊</span><svg class="icon"><use href="#up"/></svg></a>
+ <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="菜单"><span></span><span></span></button></div>
 </header>
-<section id="home-intro" data-view="home" hidden></section>
-<section id="co-create" data-view="companions" hidden></section>
-<main id="studio" class="workspace" data-view="studio">
- <section class="intro">
-  <div class="eyebrow"><span class="tiny-line"></span><span data-i18n="eyebrow">一人一鼠，共同创作</span></div>
-  <h1 tabindex="-1" data-i18n="headline">仓鼠跑轮。<br>你来拉坯。</h1>
-  <p class="lead" data-i18n="lead">一只真实仓鼠决定转盘的速度。<br>你来决定陶器的形状。</p>
-  <div id="order-hud" hidden><div class="order-meter"><div><span id="order-count-label">剩余动力</span><strong id="order-remaining">20.0</strong><small data-order-i18n="unit">圈</small></div><div class="order-match"><span data-order-i18n="match">轮廓吻合</span><strong id="order-match">—</strong></div></div><progress id="order-progress" max="20" value="20" aria-label="剩余挑战圈数"></progress><p id="repair-metrics" hidden></p><p id="order-state" role="status"></p><button id="exit-order" data-order-i18n="exit">返回自由创作</button></div>
-  <div class="piece-companion"><img id="piece-companion-img" alt="" width="74" height="74"><div><small data-i18n="companionLabel">配色灵感</small><strong id="piece-companion-name"></strong><button id="change-companion" data-i18n="changeCompanion">更换配色 ↗</button></div></div>
-  <div class="intro-actions"><button id="open-order" data-order-i18n="open">接一份 20 圈订单 ↗</button></div>
+<main>
+ <section class="hero">
+  <div class="exhibit" aria-hidden="true">
+   <img class="active" src="assets/sunrise.webp" alt="" fetchpriority="high">
+   <img src="assets/bamboo.webp" alt="" fetchpriority="low">
+   <img src="assets/flowers.webp" alt="" fetchpriority="low">
+  </div>
+  <div class="copy wrap">
+   <div class="eyebrow">AI Pottery Studio</div>
+   <h1><span data-en="Shape clay.">指尖塑形</span><br><em data-en="Paint with words.">一语上釉</em><span class="seal" aria-hidden="true">轮间</span></h1>
+   <p><span data-en="Sculpt a pot on a 3D wheel. Describe a glaze and let AI create two variations for you to try.">在 3D 转盘上亲手拉坯，写下你的灵感。</span><br><span data-en="">AI 为你设计两款釉面，转一转，挑一款。</span></p>
+   <div class="actions"><a class="pill start" href="studio.html#studio"><span data-en="Start creating">开始创作</span><svg class="icon"><use href="#arrow"/></svg></a>
+    <a class="demo" href="#try"><i></i><span data-en="Try a glaze">在线试釉</span></a>
+   </div>
+  </div>
+  <div class="controls wrap">
+   <div class="arrows">
+    <button aria-label="上一件" id="prev"><svg class="icon"><use href="#arrow"/></svg></button>
+    <button aria-label="下一件" id="next"><svg class="icon"><use href="#arrow"/></svg></button>
+    <div class="fraction"><span>01</span><div class="rail"></div>03</div>
+   </div>
+   <a class="scroll" href="#try" aria-label="在线试釉"><svg class="icon"><use href="#arrow"/></svg></a>
+   <a class="label" href="studio.html?sample=0#studio">
+    <div><strong aria-live="polite">青山日出</strong><span data-en="Try this glaze">试用此釉色</span></div>
+    <svg class="icon"><use href="#up"/></svg>
+   </a>
+  </div>
  </section>
-  <section class="motor-card" aria-label="转盘动力" data-label="motorLabel">
-   <div class="motor-heading"><span class="motor-dot"></span><strong data-i18n="hamsterWheel">仓鼠跑轮</strong></div>
-   <div class="hamster-telemetry"><div id="studio-power-link"></div></div>
-   <div class="power-effect"><p id="power-effect" role="status">跑轮在动，陶土可以塑形。</p><p id="recent-activity" class="recent-activity" hidden></p></div>
-   <div class="source-row"><span id="source-badge">模拟练习</span></div>
-   <div class="mode-switch" role="group" data-label="sourceLabel"><button id="live" aria-pressed="false" data-i18n="live">实时</button><button id="sim" aria-pressed="true" data-i18n="sim">模拟</button></div>
-   <div class="sim-states" role="group" data-label="simLabel"><button data-sim="steady" aria-pressed="true" data-i18n="steady">匀速</button><button data-sim="sprint" aria-pressed="false" data-i18n="sprint">冲刺</button><button data-sim="rest" aria-pressed="false" data-i18n="rest">停跑</button></div>
-   <div id="live-info" hidden><div class="sample-row"><span data-i18n="sampleLabel">采样 · UTC+8</span><time id="sample-time">—</time><button id="retry" class="text-button" data-i18n="refresh">刷新</button></div><div class="connection-row"><span id="live-status" role="status"></span></div><button id="connection-details" class="connection-details" data-i18n="connectionDetails">连接详情</button></div>
-  </section>
- <section class="stage" aria-label="互动陶艺转盘" data-label="stageLabel">
-  <div class="stage-heading"><span id="piece-number">作品 001</span><span id="stage-source" class="stage-tag">模拟动力</span></div>
-  <div id="partner-credit" class="partner-credit" data-state="unknown"><div><span data-i18n="partnerCredit">仓鼠 × 你</span><small id="partner-remark">信号未知，先等一等。</small></div></div>
-  <canvas id="scene" tabindex="0" aria-describedby="canvas-help" data-label="canvasLabel"></canvas>
-  <p id="canvas-help" class="sr-only" data-i18n="canvasHelp">塑形时按住陶器，向内或向外轻推，保持施力让陶土逐渐变化；松手立即停止。也可用精细塑形工具，或按上下方向键选择高度、左右方向键改变宽度。施釉时拖动旋转视角。</p>
-  <div id="loading" class="loading"><span></span><p data-i18n="loading">工作室正在开灯</p></div>
-  <div id="webgl-error" class="webgl-error" hidden><h2 data-i18n="webglTitle">工作室需要图形加速</h2><p data-i18n="webglBody">请使用支持 WebGL 的浏览器，并开启硬件加速后重试。</p><button id="reload" data-i18n="retry">重试</button></div>
-  <div class="stage-bottom"><div class="stage-caption"><span class="caption-symbol" aria-hidden="true">✳</span><span id="stage-hint">左右拖动陶器，开始塑形</span></div><button id="reset-view" class="icon-button" data-label="resetView" title="复位视角"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6a7 7 0 1 1-1 7M4 2v5h5"/></svg></button></div>
+ <section class="wrap lab" id="try" aria-labelledby="try-title">
+  <div class="brief">
+   <p class="kicker">Glaze studio</p>
+   <h2 id="try-title" data-en="One idea, two glazes.">一句灵感，两款釉面</h2>
+   <p data-en="Type a color and a motif, then compare both finishes on the same vase.">写下颜色和纹样，在同一只瓶子上比较深浅两种效果。</p>
+   <form id="mix">
+    <label for="description" data-en="Describe your glaze">描述你想要的釉面</label>
+    <div><input id="description" value="深蓝远山" required maxlength="120" autocomplete="off"><button type="submit" data-en="Mix glazes">配釉</button></div>
+   </form>
+   <div class="ideas"><button data-en="Blue mountains">深蓝远山</button><button data-en="Green bamboo">青绿竹叶</button><button data-en="Coral flowers">珊瑚橘花朵</button></div>
+   <p class="note" data-en="Runs on this device. A small model and color rules match 16 palettes and 6 motifs. Your words stay in this browser.">本地小模型和配色规则支持 16 种颜色、6 类纹样。文字只在浏览器里处理。</p>
+  </div>
+  <div class="results">
+   <div class="pair">
+    <button aria-pressed="true"><canvas width="420" height="476"></canvas><span data-en="Light base">浅底</span></button>
+    <button aria-pressed="false"><canvas width="420" height="476"></canvas><span data-en="Dark base">深底</span></button>
+   </div>
+   <div class="choice"><span id="picked" role="status"></span>
+    <div><button id="download" data-en="Save texture ↓">下载纹样 ↓</button><a id="apply" href="studio.html#studio"><span data-en="Try in 3D">去 3D 工坊</span> <svg class="icon"><use href="#up"/></svg></a></div>
+   </div>
+  </div>
  </section>
- <aside class="tools" aria-label="陶艺工具" data-label="toolLabel">
-  <div class="steps"><button data-phase="shape" aria-pressed="true"><span>01</span><span data-i18n="shape">拉坯</span></button><button data-phase="glaze" aria-pressed="false"><span>02</span><span data-i18n="glaze">施釉</span></button></div>
-  <section id="shape-tools">
-   <div class="section-label"><span data-i18n="startShape">选择起形</span><span class="micro" data-i18n="clay">湿陶土</span></div>
-   <div class="forms" role="group" data-label="startShape"><button data-form="vase" aria-pressed="true"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M14 5h12c-5 9-4 11 3 17 12 12 3 20-9 20S-1 34 11 22c7-6 8-8 3-17Z"/></svg><span data-i18n="vase">圆腹</span></button><button data-form="column" aria-pressed="false"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M10 5h20l-1 36H11Z"/></svg><span data-i18n="column">直筒</span></button><button data-form="bowl" aria-pressed="false"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M3 17h34c-1 13-7 20-17 20S4 30 3 17Z"/></svg><span data-i18n="bowl">敞口</span></button></div>
-   <div class="section-label"><label for="brush" data-i18n="brush">指腹宽度</label><span id="brush-value">中</span></div><input id="brush" type="range" min="5" max="24" value="13">
-   <div class="edit-history"><button id="undo" disabled><span aria-hidden="true">↶</span><span data-i18n="undo">撤销</span></button><button id="redo" disabled><span aria-hidden="true">↷</span><span data-i18n="redo">重做</span></button></div>
-   <details class="precise"><summary data-i18n="precise">精细塑形</summary><div class="section-label"><label for="height" data-i18n="height">塑形高度</label><output id="height-value" for="height">55%</output></div><input id="height" type="range" min="8" max="100" value="55"><div class="nudge"><button id="narrow" data-i18n="narrow">− 收窄</button><button id="widen" data-i18n="widen">＋ 拉宽</button></div></details>
-  </section>
-  <section id="glaze-tools" hidden>
-   <div class="section-label"><span data-i18n="glazes">釉色</span><span id="glaze-name">松石青</span></div>
-   <div class="swatches" role="group" data-label="glazes"></div>
-   <div class="section-label"><span data-i18n="surface">表面工艺</span></div>
-   <div id="surface-options" class="surface-options" role="group" data-label="surface"></div>
-   <div class="section-label"><label for="finish" data-i18n="finish">釉面光泽</label><span id="finish-value">72%</span></div><input id="finish" type="range" min="0" max="100" value="72">
-
-  </section>
-  <div class="tool-footer"><button id="save" class="primary-button" data-i18n="next">完成拉坯 ↗</button><button id="new" class="text-button new-button" data-i18n="new">换一块陶土</button></div>
- </aside>
+ <section id="glazes">
+  <div class="wrap">
+   <div class="section-heading"><div><p class="kicker">Glaze library</p><h2 data-en="Find your first glaze">从一款釉色开始</h2></div>
+    <p data-en="The cover images are artistic interpretations. Try the 3D studies below in the studio.">首屏为创意效果图。选择下方的 3D 样品，在工坊试用纹样。</p></div>
+   <div class="samples">
+    <a href="studio.html?sample=0#studio"><img src="assets/pot0.webp" alt="" width="960" height="1060"><div><h3 data-en="Indigo sunrise">青山日出</h3><p data-en="Cobalt · Mountains">深钴蓝 · 远山纹</p></div></a>
+    <a href="studio.html?sample=1#studio"><img src="assets/pot1.webp" alt="" width="960" height="1060"><div><h3 data-en="Bamboo after rain">雨后竹林</h3><p data-en="Jade · Bamboo">翡翠青 · 竹叶纹</p></div></a>
+    <a href="studio.html?sample=2#studio"><img src="assets/pot2.webp" alt="" width="960" height="1060"><div><h3 data-en="Coral garden">春庭花开</h3><p data-en="Coral · Flowers">珊瑚橘 · 花朵纹</p></div></a>
+   </div>
+  </div>
+ </section>
+ <section class="wrap info" id="process">
+  <img class="hands" loading="lazy" src="assets/wheel.webp" alt=""><div><p class="kicker">In the studio</p><h2 data-en="From clay to keepsake">从一块泥到一件作品</h2><ol>
+   <li><h3 data-en="Shape the clay">拉坯塑形</h3><p data-en="Start with a vase, cylinder or bowl. Set the virtual hamster’s pace and gently push or pull the clay as it turns.">选一只瓶、一段直筒或一只碗。让小仓鼠在模拟跑轮上动起来，按住陶坯向里推、向外拉。</p></li>
+   <li><h3 data-en="Describe your glaze">写一句釉色灵感</h3><p data-en="Try “blue mountains” or “coral flowers”. A small on-device classifier matches your words to 16 colors and six motifs. The studio draws a light and dark version.">试试“深蓝色的远山”或“珊瑚色的花朵”。本地小模型从 16 种颜色、6 类纹样里识别风格，工坊再绘制浅底和深底两个版本。</p></li>
+   <li><h3 data-en="Turn it, then keep it">转一转，留下它</h3><p data-en="Adjust the finish, rotate your piece and save a card. This browser keeps up to 12 pieces. Download a card before clearing your data.">调一调光泽，转到背面看看。浏览器会保留最近 12 件藏品，清理数据前记得下载作品卡。</p></li>
+  </ol><a class="under" href="studio.html#home"><span data-en="Watch the wheel">观看跑轮演示</span> <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a></div>
+ </section>
+ <section id="about"><div class="wrap info">
+   <div><p class="kicker">Our story</p><h2 data-en="About Wheel & Clay">关于轮间陶艺</h2></div>
+   <div><p data-en="Wheel & Clay is an independent pottery design project started by Xiang Gao in Beijing. We want beginners to feel the pleasure of making a pot, even without a kiln or a drawing tablet.">Wheel &amp; Clay 是 Xiang Gao 在北京发起的独立陶艺设计项目。我们希望没摸过陶泥、也不擅长画画的人，一样能享受亲手设计陶器的乐趣。</p>
+    <p data-en="Today the studio makes digital pieces. We plan to test physical glazes and firing before offering made-to-order ceramics. We’re not taking orders yet.">工坊目前提供数字陶器创作。我们计划先做釉色和烧制打样，验证实物效果后再开放定制和配送，目前暂不接单。</p>
+    <details><summary data-en="How we handle your designs">作品与隐私</summary><p data-en="Your last 12 saved pieces live in this browser. Clearing site data removes them. A 3D share link includes shape and finish settings. Anyone with the link can see the design. It excludes your text. Download a copy to keep it.">最近 12 件收藏保存在当前浏览器，清除网站数据会移除收藏。3D 分享链接包含器形和釉面参数，拿到链接的人都能查看设计。链接不含输入文字，重要作品请另行下载。</p></details>
+    <a class="under" href="mailto:hello@wheel-and-clay.shop">hello@wheel-and-clay.shop ↗</a></div>
+ </div></section>
 </main>
-<div id="toast" role="status" hidden></div>
-<section id="orders-page" class="page-panel orders-page" data-view="orders" hidden aria-labelledby="orders-title">
- <div class="page-heading"><div><p class="eyebrow" data-order-i18n="chapter">20 圈挑战</p><h1 id="orders-title" tabindex="-1" data-order-i18n="choose">选择目标器形</h1><p class="page-lead" data-order-i18n="rules">在陶轮转完 20 圈前，照着金色轮廓完成拉坯。仓鼠停跑、陶轮停稳后，暂停加工和计数。</p></div><button id="resume-order" class="text-button" data-i18n="resumePiece">返回当前作品 ↗</button></div>
- <div class="play-options" role="group" aria-labelledby="play-label"><span id="play-label" class="sr-only" data-order-i18n="playLabel">选择玩法</span><button data-play="study" aria-pressed="false"><strong data-order-i18n="study"></strong><span data-order-i18n="studyShort"></span></button><button data-play="turns" aria-pressed="true"><strong data-order-i18n="turns"></strong><span data-order-i18n="turnsShort"></span></button><button data-play="repair" aria-pressed="false"><strong data-order-i18n="repair"></strong><span data-order-i18n="repairShort"></span></button></div>
- <p id="order-rules" class="play-rule"></p>
- <div class="order-options" role="group" aria-labelledby="orders-title"></div>
- <div class="selected-order"><strong id="selected-order-name"></strong><p id="selected-order-tip"></p></div>
- <div class="order-launch"><div><div class="order-mode" role="group" data-label="sourceLabel"><button data-order-mode="live" aria-pressed="false" data-i18n="live">实时</button><button data-order-mode="sim" aria-pressed="true" data-i18n="sim">模拟</button></div><p id="order-start-source" class="order-source"></p><p id="order-unsaved" data-order-i18n="unsaved" hidden>开始新局会替换当前陶坯，可先收藏。</p><button id="order-keep-first" class="text-button" data-order-i18n="keepFirst" hidden>先收藏当前作品</button></div><button id="start-order" class="primary-button" data-order-i18n="start">开始挑战 ↗</button></div>
-</section>
-<section id="collection-page" class="page-panel collection-page" data-view="collection" hidden aria-labelledby="collection-title"><div class="page-heading"><div><p class="eyebrow" data-i18n="collectionKicker">本机收藏</p><h1 id="collection-title" tabindex="-1" data-i18n="collectionTitle">我的陶器</h1><p class="page-lead" data-i18n="storage">最多保存 12 件。清除浏览器数据会移除藏品。</p></div><button id="gallery-work" class="text-button" data-i18n="resumePiece">返回当前作品 ↗</button></div><div id="gallery"></div></section>
-<dialog id="order-result" aria-labelledby="result-title" class="order-result"><div class="dialog-top"><span id="result-source"></span><button data-close="order-result" class="close-button" data-label="close">×</button></div><h2 id="result-title"></h2><div class="result-score"><strong id="result-score">0</strong><span>%</span><small data-order-i18n="match">轮廓吻合</small></div><p id="result-note"></p><dl class="result-facts"><div><dt data-order-i18n="used">消耗动力</dt><dd id="result-turns"></dd></div><div><dt data-order-i18n="stops">中途停跑</dt><dd id="result-stops"></dd></div><div><dt data-order-i18n="order">目标器形</dt><dd id="result-order"></dd></div></dl><div class="saved-actions"><button id="result-keep" class="primary-button" data-order-i18n="decorate">施釉并收藏</button><button id="result-again" class="secondary-button" data-order-i18n="again">再试一局</button></div><p class="order-fine" data-order-i18n="scoring">吻合度按不同高度的器形轮廓估算。本机练习成绩，不是官方认证或工艺评价。</p></dialog>
-<dialog id="connection-dialog" aria-labelledby="connection-title"><div class="dialog-top"><span data-i18n="connectionDetails">连接详情</span><button data-close="connection-dialog" class="close-button" data-label="close">×</button></div><h2 id="connection-title" data-i18n="connectionTitle">动力从哪里来？</h2><p id="connection-state" role="status"></p><dl class="connection-facts"><div><dt data-i18n="connectionResponse"></dt><dd id="connection-response"></dd></div><div><dt data-i18n="connectionReceived"></dt><dd id="connection-received"></dd></div><div><dt data-i18n="connectionObserved"></dt><dd id="connection-observed"></dd></div><div><dt data-i18n="connectionSpeed"></dt><dd id="connection-speed"></dd></div><div><dt data-i18n="connectionDistance"></dt><dd id="connection-distance"></dd></div></dl><p data-i18n="connectionCadence"></p><p class="connection-local" data-i18n="connectionCounting"></p><button id="connection-refresh" class="primary-button" data-i18n="connectionRefresh">重新检测</button></dialog>
-<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-top"><span data-i18n="about">操作帮助</span><button data-close="about-dialog" class="close-button" data-label="close">×</button></div><h2 id="about-title" data-i18n="aboutTitle">三步，完成一件陶器。</h2><ol class="help-steps"><li><strong data-i18n="shape">拉坯</strong><p data-i18n="helpShape">按住陶器向内或向外轻推，保持施力，松手即停。也可以展开精细塑形，用按钮调整。</p></li><li><strong data-i18n="glaze">施釉</strong><p data-i18n="helpGlaze">完成拉坯后挑选釉色、调整光泽，拖动陶器查看其他角度。</p></li><li><strong data-i18n="collection">藏品</strong><p data-i18n="helpSave">点击收藏作品，之后可在藏品页重新查看。</p></li></ol><p class="help-connection" data-i18n="helpConnection">实时模式每 8 秒更新。仓鼠停跑时可等待，或切到模拟练习；信号未知时暂停加工。</p></dialog>
-<section id="shared-piece" class="shared-piece" data-view="piece" hidden></section>
-<dialog id="saved-dialog" aria-labelledby="saved-title" class="saved-dialog"><div class="dialog-top"><span id="saved-title" data-i18n="savedTitle">你的作品</span><button data-close="saved-dialog" class="close-button" data-label="close">×</button></div><img id="saved-image" alt=""><div id="share-tools"></div><div class="saved-actions"><button id="open-collection" class="primary-button" data-i18n="viewCollection">查看藏品</button><button id="back-work" class="secondary-button" data-i18n="back">继续创作</button></div><p id="save-status"></p></dialog>
-<dialog id="new-dialog" aria-labelledby="new-title" class="confirm-dialog"><div class="dialog-top"><span data-i18n="new">开始下一件</span><button data-close="new-dialog" class="close-button" data-label="close">×</button></div><h2 id="new-title" data-i18n="newTitle">留住这一次，<br>再开始下一次。</h2><p data-i18n="newBody">当前陶坯还没有收藏。你可以先收藏，也可以直接开始新作品。</p><div class="confirm-actions"><button id="save-first" class="primary-button" data-i18n="saveFirst">先收藏</button><button id="discard" class="secondary-button" data-i18n="discard">直接开始</button></div></dialog>
-<script src="assets/script-00-0bc9a1504dd9ff4d.js"></script><script src="assets/script-01-e6871ac08b445fee.js"></script><script type="module" src="assets/script-02-d62ecf95a5d80e6f.js"></script>
+<footer class="wrap"><a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="38" height="42">Wheel <i>&amp;</i> Clay</a><a href="#" data-en="Back to top ↑">返回顶部 ↑</a></footer>
 </body></html>
