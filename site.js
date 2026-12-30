@@ -184,9 +184,6 @@ function fillGrid(){
   a.querySelector('h3').textContent=local(s.title)
   return a
  }))
- const mail=byId('submit-story')
- const body=local(['作品链接或作品卡：\n创作缘由：\n我尝试了什么：\n最有用或最想改进的地方：\n\n如需公开，请先联系我确认。','My 3D link or attached card\n\nWhy I made it\n\nWhat I tried\n\nWhat helped or got in the way\n\nPlease contact me before publishing.'])
- mail.href='mailto:hello@wheel-and-clay.shop?subject='+encodeURIComponent(local(['我的轮间作品','My Wheel & Clay story']))+'&body='+encodeURIComponent(body)
 }
 function updateStoryArt(){
  const s=activeStory
@@ -221,10 +218,12 @@ function fillReader(){
  updateStoryArt()
 }
 function routeStory(){
+ if(location.hash!=='#share-story' && mailDialog.open)mailDialog.close()
  const s=stories.find(item=>location.hash==='#story-'+item.id)
  if(!s){
   if(reader.open){reader.close();stopModel()}
   activeStory=null
+  if(location.hash==='#share-story')openMailDialog()
   return
  }
  activeStory=s
@@ -274,6 +273,56 @@ turn.onclick=async()=>{
   byId('model-status').textContent=local(['3D 需要图形加速，仍可切换釉面。','3D requires WebGL. You can still compare the two glazes.'])
  }finally{if(id===request)turn.disabled=false}
 }
+// The draft stays on this page until the author chooses an email app or copies it.
+const mailDialog=byId('story-mail'),draft=byId('story-draft'),note=byId('mail-note')
+const address=byId('story-address'),openEmail=byId('open-email')
+let template=''
+function syncEmail(){
+ const subject=local(['我的轮间作品','My Wheel & Clay story'])
+ openEmail.href='mailto:'+address.textContent+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft.value.replaceAll('\n','\r\n'))
+ note.textContent=''
+}
+function openMailDialog(){
+ const untouched=draft.value===template
+ template=local(['作品链接或作品卡：\n创作缘由：\n我尝试了什么：\n使用感受：','My 3D link or attached card\nWhy I made it\nWhat I tried\nWhat helped or got in the way'])
+ if(untouched)draft.value=template
+ byId('close-mail').setAttribute('aria-label',local(['关闭','Close']))
+ syncEmail()
+ mailDialog.showModal()
+ mailDialog.scrollTop=0
+}
+function closeMailDialog(){
+ mailDialog.close()
+ history.replaceState(null,'','#submit-story')
+ byId('submit-story').focus({preventScroll:true})
+ byId('submit-story').scrollIntoView({block:'nearest',behavior:'instant'})
+}
+byId('close-mail').onclick=closeMailDialog
+mailDialog.oncancel=e=>{e.preventDefault();closeMailDialog()}
+mailDialog.onclick=e=>{if(e.target===mailDialog)closeMailDialog()}
+draft.oninput=syncEmail
+openEmail.onclick=()=>{
+ note.textContent=local(['请在邮件应用中确认发送。如果没有弹出窗口，可用下方方法。','Finish sending in your email app. If nothing opens, use webmail below.'])
+}
+async function copyMailPart(field){
+ const isDraft=field===draft
+ try{
+  await navigator.clipboard.writeText(isDraft?draft.value:address.textContent)
+  note.textContent=isDraft?local(['草稿已复制','Draft copied']):local(['邮箱地址已复制','Email address copied'])
+ }catch{
+  if(isDraft){draft.focus();draft.select()}
+  else{
+   const range=document.createRange()
+   range.selectNodeContents(address)
+   const selection=window.getSelection()
+   selection.removeAllRanges()
+   selection.addRange(range)
+  }
+  note.textContent=local(['已选中内容，请长按或用键盘复制。','Text selected. Long press or use your keyboard to copy.'])
+ }
+}
+byId('copy-address').onclick=()=>copyMailPart(address)
+byId('copy-story').onclick=()=>copyMailPart(draft)
 window.addEventListener('hashchange',routeStory)
 fillGrid()
 routeStory()

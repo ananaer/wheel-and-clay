@@ -10,8 +10,8 @@
 <meta property="og:description" content="Shape a pot in your browser. Describe a glaze, compare two finishes and keep your favorite.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/sunrise.webp" as="image">
-<link rel="stylesheet" href="site.css?v=stories1">
-<script src="site.js?v=stories1" type="module"></script>
+<link rel="stylesheet" href="site.css?v=share2">
+<script src="site.js?v=share2" type="module"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -85,10 +85,30 @@
    <div class="invitation">
     <div><h3 data-en="What did you make?">你做了件什么作品？</h3>
      <p data-en="Email a 3D link and the story behind it. We’ll ask for permission before publishing.">把 3D 作品链接和创作故事发到我们的邮箱。公开展示前，我们会另行征得你的同意。</p></div>
-    <a class="under" id="submit-story" href="mailto:hello@wheel-and-clay.shop"><span data-en="Share your story">分享我的故事</span><svg class="icon"><use href="#up"/></svg></a>
+    <a class="under" id="submit-story" href="#share-story" aria-haspopup="dialog" aria-controls="story-mail"><span data-en="Share your story">分享我的故事</span><svg class="icon"><use href="#up"/></svg></a>
    </div>
   </div>
  </section>
+ <dialog id="story-mail" aria-labelledby="mail-title">
+  <div class="mail-card">
+   <button id="close-mail" aria-label="关闭" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
+   <p class="kicker">Wheel &amp; Clay</p>
+   <h2 id="mail-title" data-en="Share your story">分享我的故事</h2>
+   <p data-en="Write a draft here, then send it from your email app. We’ll ask before publishing.">在这里写好草稿，再用自己的邮箱发送。公开展示前，我们会另行征得你的同意。</p>
+   <div class="mail-to">
+    <span id="story-address">hello@wheel-and-clay.shop</span>
+    <button id="copy-address" data-en="Copy address">复制邮箱</button>
+   </div>
+   <label for="story-draft" data-en="Your story and 3D link">创作故事和 3D 作品链接</label>
+   <textarea id="story-draft" rows="5"></textarea>
+   <div class="mail-actions">
+    <a class="pill" id="open-email" href="mailto:hello@wheel-and-clay.shop"><span data-en="Open email app">打开邮件应用</span><svg class="icon"><use href="#up"/></svg></a>
+    <button id="copy-story" data-en="Copy draft">复制草稿</button>
+   </div>
+   <p id="mail-note" role="status"></p>
+   <p data-en="No email app? Copy the address and draft into webmail. You can attach a photo there.">没有邮件应用？复制邮箱和草稿，粘贴到网页版邮箱发送。作品图片也可以在邮件里添加。</p>
+  </div>
+ </dialog>
  <dialog id="reader" aria-labelledby="story-title">
   <div class="reading">
    <button id="close-reader" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
